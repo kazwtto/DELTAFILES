@@ -139,7 +139,7 @@ fun MainScreen(
             if (updateChecking) return
             scope.launch {
                 updateChecking = true
-                val result = withContext(Dispatchers.IO) { UpdateManager.check(context) }
+                val result = withContext(Dispatchers.IO) { UpdateManager.check() }
                 updateResult = result
                 updateChecking = false
                 markAutomaticUpdateCheck(context)
@@ -165,7 +165,7 @@ fun MainScreen(
 
         LaunchedEffect(automaticUpdateChecks) {
             if (automaticUpdateChecks && shouldRunAutomaticUpdateCheck(context)) {
-                val result = withContext(Dispatchers.IO) { UpdateManager.check(context) }
+                val result = withContext(Dispatchers.IO) { UpdateManager.check() }
                 updateResult = result
                 markAutomaticUpdateCheck(context)
                 if (result is UpdateCheckResult.Available) updateDialogInfo = result.info

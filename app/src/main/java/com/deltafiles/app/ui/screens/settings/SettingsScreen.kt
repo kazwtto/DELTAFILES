@@ -209,8 +209,7 @@ private fun AboutSettingsCard(
     onAutomaticUpdateChecksChange: (Boolean) -> Unit,
     onOpenUrl: (String) -> Unit
 ) {
-    val context = LocalContext.current
-    val version = remember(context) { UpdateManager.currentVersion(context) }
+    val version = UpdateManager.currentVersion()
 
     SettingsCard(icon = R.drawable.tenna_about, title = tr("settings.about", "About")) {
         Text(tr("about.body", "DELTAFILES is an unofficial DELTARUNE save manager for Android."), style = MaterialTheme.typography.bodyMedium)

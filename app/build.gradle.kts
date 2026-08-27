@@ -34,6 +34,7 @@ android {
         jvmTarget = "1.8"
     }
     buildFeatures {
+        buildConfig = true
         compose = true
     }
     composeOptions {
@@ -54,15 +55,4 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.7.7")
     implementation("io.coil-kt:coil-compose:2.5.0")
     implementation("io.coil-kt:coil-svg:2.5.0")
-}
-
-afterEvaluate {
-    tasks.named("assembleDebug") {
-        doLast {
-            copy {
-                from(layout.buildDirectory.dir("outputs/apk/debug"))
-                into(project.projectDir.resolve("build/outputs/apk/debug"))
-            }
-        }
-    }
 }

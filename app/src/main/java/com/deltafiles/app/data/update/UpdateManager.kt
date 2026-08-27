@@ -1,12 +1,12 @@
 package com.deltafiles.app.data.update
 
-import android.content.Context
+import com.deltafiles.app.BuildConfig
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 
-const val DELTAFILES_GITHUB_URL = "https://github.com/kazwtto"
-private const val DELTAFILES_RELEASE_REPOSITORY = "kazwtto/DeltaFiles"
+private const val DELTAFILES_RELEASE_REPOSITORY = "kazwtto/DELTAFILES"
+const val DELTAFILES_GITHUB_URL = "https://github.com/$DELTAFILES_RELEASE_REPOSITORY"
 private const val DELTAFILES_LATEST_RELEASE_API = "https://api.github.com/repos/$DELTAFILES_RELEASE_REPOSITORY/releases/latest"
 
 data class UpdateInfo(
@@ -24,11 +24,9 @@ sealed class UpdateCheckResult {
 }
 
 object UpdateManager {
-    fun currentVersion(context: Context): String = runCatching {
-        context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "0.0.0"
-    }.getOrDefault("0.0.0")
+    fun currentVersion(): String = BuildConfig.VERSION_NAME
 
-    fun check(context: Context): UpdateCheckResult = try {
+    fun check(): UpdateCheckResult = try {
         val connection = (URL(DELTAFILES_LATEST_RELEASE_API).openConnection() as HttpURLConnection).apply {
             requestMethod = "GET"
             connectTimeout = 10_000
@@ -42,7 +40,7 @@ object UpdateManager {
             val responseCode = http.responseCode
             if (responseCode !in 200..299) {
                 val reason = when (responseCode) {
-                    404 -> "No public DELTAFILES release repository was found yet."
+                    404 -> "No public DELTAFILES release has been published yet."
                     403 -> "GitHub temporarily refused the update request. Try again later."
                     else -> "GitHub returned HTTP $responseCode."
                 }
@@ -50,7 +48,7 @@ object UpdateManager {
             } else {
                 val raw = http.inputStream.bufferedReader().use { it.readText() }
                 val json = JSONObject(raw)
-                val current = currentVersion(context)
+                val current = currentVersion()
                 val latest = json.optString("tag_name", "")
                     .ifBlank { json.optString("name", "") }
                     .removePrefix("v")
