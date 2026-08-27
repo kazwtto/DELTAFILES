@@ -1,0 +1,54 @@
+# Android build artifacts
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# ART/Dalvik VM files
+*.dex
+
+# Java class files
+*.class
+
+# Generated output
+bin/
+gen/
+out/
+release/
+
+# Gradle caches and build directories
+.gradle/
+build/
+**/build/
+
+# Machine-specific SDK configuration
+local.properties
+
+# Android Studio
+*.iml
+.idea/
+
+# NDK
+obj/
+.externalNativeBuild/
+.cxx/
+
+# Signing
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and diagnostics
+*.log
+build-log.txt
+*.hprof
+captures/
+
+# Local helper workspace
+localization_picker/

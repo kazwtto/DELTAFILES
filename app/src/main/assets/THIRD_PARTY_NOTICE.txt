@@ -1,0 +1,8 @@
+DeltaFiles Mobile - third-party reference notice
+
+This mobile editor implementation was independently adapted from the public behavior and save-format structure documented by the open-source Tenna Editor project.
+Reference project: https://github.com/tennaproject/tenna-editor
+
+Tenna Editor source code is published under the zlib license. Its project name, logo, and branding are not treated here as reusable branding; this Android port keeps the DeltaFiles identity.
+
+Game artwork and other Deltarune assets are separate copyrighted material. Their presence in the supplied project does not by itself grant redistribution rights. Verify the relevant permissions before publishing an APK or store release.
